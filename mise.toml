@@ -1,0 +1,32 @@
+[tools]
+rust = "1.100" # Or pin a version like "1.85" / "1.92", or omit if using rustup/rust-toolchain.toml
+
+[env]
+RUST_BACKTRACE = "1"
+# Optional: only set if you need a custom Cargo build output folder
+# CARGO_TARGET_DIR = "target"
+
+[tasks.check]
+description = "Type-check all targets"
+run = "cargo check --all-targets"
+
+[tasks.fmt]
+description = "Verify formatting"
+run = "cargo fmt --check"
+
+[tasks.lint]
+description = "Run Clippy and fail on warnings"
+run = "cargo clippy --all-targets -- -D warnings"
+
+[tasks.test]
+description = "Run unit, integration, and doc tests"
+run = "cargo test"
+
+[tasks.ci]
+description = "Run local formatting, lint, and test checks"
+depends = ["fmt", "lint", "test"]
+
+[tasks.fetch_deps]
+description = "Pre-fetch Cargo dependencies using Cargo.lock without modifying it"
+run = "cargo fetch --locked"
+hide = true
